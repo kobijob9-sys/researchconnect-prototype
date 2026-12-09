@@ -19,52 +19,84 @@
   --border:#e3eaf2;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
+  overflow-x:hidden;
 }
 
-button,input,textarea,select {font:inherit}
+button,input,textarea,select {
+  font:inherit;
+}
 
-button {cursor:pointer}
+button {
+  cursor:pointer;
+}
+
+/* HEADER */
 
 header {
+  width:100%;
+  min-height:76px;
   background:var(--navy);
   color:white;
   padding:18px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:1000;
 }
 
 .logo {
   font-size:23px;
   font-weight:bold;
+  white-space:nowrap;
 }
 
-.logo span {color:#42c4bd}
+.logo span {
+  color:#42c4bd;
+}
+
+/* MAIN LAYOUT */
 
 .layout {
-  max-width:1250px;
-  margin:auto;
+  width:100%;
+  max-width:1400px;
+  margin:0 auto;
   padding:25px;
   display:grid;
-  grid-template-columns:220px 1fr;
-  gap:22px;
+  grid-template-columns:230px minmax(0,1fr);
+  align-items:start;
+  gap:25px;
 }
 
+/* SIDEBAR */
+
 .sidebar {
+  width:230px;
   background:white;
   border:1px solid var(--border);
   border-radius:14px;
   padding:15px;
-  height:max-content;
   position:sticky;
-  top:15px;
+  top:96px;
+  align-self:start;
+  max-height:calc(100vh - 115px);
+  overflow-y:auto;
+  z-index:100;
 }
 
 .nav {
@@ -72,23 +104,52 @@ header {
   width:100%;
   border:0;
   background:white;
-  padding:13px;
+  padding:14px 12px;
   margin:4px 0;
   text-align:left;
   border-radius:8px;
   color:var(--text);
   font-weight:bold;
+  transition:background .2s,color .2s;
 }
 
-.nav:hover,.nav.active {
+.nav:hover,
+.nav.active {
   background:#eaf4fb;
   color:var(--blue);
 }
 
-main {min-width:0}
+/* MAIN CONTENT */
 
-.page {display:none}
-.page.active {display:block}
+main {
+  width:100%;
+  min-width:0;
+  position:relative;
+}
+
+.page {
+  display:none;
+  width:100%;
+  min-width:0;
+  animation:fadeIn .2s ease;
+}
+
+.page.active {
+  display:block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity:0;
+    transform:translateY(5px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* HERO */
 
 .hero {
   background:linear-gradient(120deg,var(--navy),var(--blue));
@@ -109,30 +170,55 @@ main {min-width:0}
   color:#dceaf5;
 }
 
+/* BUTTONS */
+
 .btn {
+  display:inline-block;
   border:0;
   padding:11px 17px;
   border-radius:8px;
   font-weight:bold;
   margin:5px 3px 5px 0;
+  text-decoration:none;
+  transition:opacity .2s;
 }
 
-.primary {background:var(--teal);color:white}
-.secondary {background:white;color:var(--navy)}
-.danger {background:#fee2e2;color:#991b1b}
+.btn:hover {
+  opacity:.85;
+}
+
+.primary {
+  background:var(--teal);
+  color:white;
+}
+
+.secondary {
+  background:white;
+  color:var(--navy);
+}
+
+.danger {
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+/* STATISTICS */
 
 .stats {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
   margin-bottom:20px;
 }
 
-.stat,.panel,.card {
+.stat,
+.panel,
+.card {
   background:white;
   border:1px solid var(--border);
   border-radius:13px;
   padding:18px;
+  min-width:0;
 }
 
 .stat strong {
@@ -141,30 +227,52 @@ main {min-width:0}
   color:var(--navy);
 }
 
-.stat small {color:var(--muted)}
+.stat small {
+  color:var(--muted);
+}
+
+/* DASHBOARD GRID */
 
 .grid {
   display:grid;
-  grid-template-columns:1.3fr .8fr;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);
   gap:15px;
+  align-items:start;
 }
 
-h2,h3 {color:var(--navy)}
+h2,h3 {
+  color:var(--navy);
+}
 
-.page-title {font-size:28px}
+.page-title {
+  font-size:28px;
+  margin-top:5px;
+}
 
-.subtitle {color:var(--muted);margin-bottom:20px}
+.subtitle {
+  color:var(--muted);
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+/* FORMS */
 
 .field {
+  display:block;
   width:100%;
+  max-width:100%;
   padding:12px;
   border:1px solid #d6e0ea;
   border-radius:8px;
   margin:6px 0 14px;
   background:white;
+  color:var(--text);
 }
 
-textarea.field {min-height:110px;resize:vertical}
+textarea.field {
+  min-height:110px;
+  resize:vertical;
+}
 
 label {
   display:block;
@@ -172,14 +280,20 @@ label {
   font-size:13px;
 }
 
+/* QUESTIONS AND RESOURCES */
+
 .item {
   padding:14px 0;
   border-bottom:1px solid var(--border);
 }
 
-.item:last-child {border:0}
+.item:last-child {
+  border:0;
+}
 
-.item strong {color:var(--navy)}
+.item strong {
+  color:var(--navy);
+}
 
 .meta {
   font-size:12px;
@@ -197,14 +311,22 @@ label {
   margin-top:6px;
 }
 
-.card {margin-bottom:13px}
-.card p {line-height:1.6}
+.card {
+  margin-bottom:13px;
+}
+
+.card p {
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
 
 .resource-grid {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:13px;
 }
+
+/* COMMUNITY REPLIES */
 
 .reply {
   background:#f0f5f9;
@@ -212,14 +334,25 @@ label {
   border-radius:8px;
   margin:8px 0;
   font-size:13px;
+  overflow-wrap:anywhere;
 }
 
 .reply-form {
   display:flex;
+  align-items:center;
   gap:7px;
+  margin-top:12px;
 }
 
-.reply-form input {flex:1;min-width:0}
+.reply-form input {
+  flex:1;
+  min-width:0;
+  margin-bottom:0;
+}
+
+.reply-form button {
+  flex-shrink:0;
+}
 
 .notice {
   background:#eaf7f5;
@@ -227,47 +360,165 @@ label {
   border-radius:10px;
   color:#176b68;
   margin-top:15px;
+  line-height:1.6;
 }
+
+/* FOOTER */
 
 footer {
   text-align:center;
   color:var(--muted);
   padding:30px;
   font-size:12px;
+  line-height:1.8;
 }
+
+/* NOTIFICATION */
 
 #toast {
   position:fixed;
   bottom:20px;
   right:20px;
+  max-width:calc(100% - 40px);
   background:var(--navy);
   color:white;
   padding:14px 20px;
   border-radius:9px;
   display:none;
-  z-index:10;
+  z-index:2000;
+  box-shadow:0 5px 20px rgba(0,0,0,.15);
 }
 
-@media(max-width:800px) {
-  .layout {grid-template-columns:1fr;padding:12px}
-  .sidebar {
-    position:static;
-    display:flex;
-    overflow-x:auto;
-    gap:5px;
+/* TABLET */
+
+@media(max-width:900px) {
+  .layout {
+    grid-template-columns:200px minmax(0,1fr);
+    padding:18px;
+    gap:15px;
   }
-  .nav {white-space:nowrap;width:auto}
-  .grid {grid-template-columns:1fr}
+
+  .sidebar {
+    width:200px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
 }
 
-@media(max-width:550px) {
-  .hero {padding:22px}
-  .hero h1 {font-size:25px}
-  .stats {gap:7px}
-  .stat {padding:11px}
-  .stat strong {font-size:20px}
-  .resource-grid {grid-template-columns:1fr}
-  .logo {font-size:19px}
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  header {
+    padding:15px;
+    min-height:70px;
+    flex-wrap:wrap;
+  }
+
+  .layout {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    padding:12px;
+    gap:15px;
+  }
+
+  .sidebar {
+    position:sticky;
+    top:70px;
+    width:100%;
+    max-width:100%;
+    max-height:none;
+    padding:8px;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:5px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    z-index:900;
+  }
+
+  .nav {
+    display:inline-block;
+    flex:0 0 auto;
+    width:auto;
+    margin:0;
+    padding:12px;
+    white-space:nowrap;
+  }
+
+  main {
+    width:100%;
+    min-width:0;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .resource-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:450px) {
+
+  .logo {
+    font-size:19px;
+  }
+
+  header div:last-child {
+    font-size:12px;
+  }
+
+  .hero {
+    padding:22px;
+  }
+
+  .hero h1 {
+    font-size:25px;
+  }
+
+  .stats {
+    gap:7px;
+  }
+
+  .stat {
+    padding:11px;
+  }
+
+  .stat strong {
+    font-size:20px;
+  }
+
+  .stat small {
+    font-size:10px;
+  }
+
+  .page-title {
+    font-size:24px;
+  }
+
+  .panel,
+  .card {
+    padding:14px;
+  }
+
+  .reply-form {
+    flex-wrap:wrap;
+  }
+
+  .reply-form input {
+    width:100%;
+    flex-basis:100%;
+  }
 }
 </style>
 </head>
@@ -282,21 +533,31 @@ footer {
 <div class="layout">
 
 <aside class="sidebar">
+
   <button class="nav active" data-page="home">⌂ Home</button>
+
   <button class="nav" data-page="ask">＋ Ask a Question</button>
+
   <button class="nav" data-page="resources">▤ Research Resources</button>
+
   <button class="nav" data-page="community">◎ Community</button>
+
   <button class="nav" data-page="verify">✓ Verification</button>
+
 </aside>
 
 <main>
 
-<!-- HOME -->
+<!-- HOME DASHBOARD -->
+
 <section class="page active" id="home">
 
   <div class="hero">
+
     <div>LEARN TOGETHER · RESEARCH BETTER</div>
+
     <h1>Welcome to ResearchConnect</h1>
+
     <p>
       A collaborative university community connecting students,
       researchers and librarians through academic information,
@@ -310,9 +571,11 @@ footer {
     <button class="btn secondary" onclick="showPage('resources')">
       Explore Resources
     </button>
+
   </div>
 
   <div class="stats">
+
     <div class="stat">
       <strong id="questionCount">3</strong>
       <small>Research Questions</small>
@@ -327,13 +590,16 @@ footer {
       <strong id="discussionCount">2</strong>
       <small>Discussions</small>
     </div>
+
   </div>
 
   <div class="grid">
 
     <div class="panel">
       <h2>Recent Research Questions</h2>
+
       <div id="recentQuestions"></div>
+
       <button class="btn primary" onclick="showPage('community')">
         View Community
       </button>
@@ -341,7 +607,9 @@ footer {
 
     <div class="panel">
       <h2>Recommended Resources</h2>
+
       <div id="recentResources"></div>
+
       <button class="btn primary" onclick="showPage('resources')">
         Browse Resources
       </button>
@@ -352,6 +620,7 @@ footer {
 </section>
 
 <!-- ASK QUESTION -->
+
 <section class="page" id="ask">
 
   <h1 class="page-title">Ask a Research Question</h1>
@@ -365,10 +634,12 @@ footer {
     <form id="questionForm">
 
       <label>Question Title</label>
+
       <input class="field" id="title" required
       placeholder="Enter your research question title">
 
       <label>Research Category</label>
+
       <select class="field" id="category" required>
         <option value="">Select category</option>
         <option>Literature Review</option>
@@ -380,6 +651,7 @@ footer {
       </select>
 
       <label>Your Role</label>
+
       <select class="field" id="role">
         <option>Student</option>
         <option>Researcher</option>
@@ -387,6 +659,7 @@ footer {
       </select>
 
       <label>Explain Your Question</label>
+
       <textarea class="field" id="details" required
       placeholder="Describe the academic challenge you are experiencing..."></textarea>
 
@@ -405,6 +678,7 @@ footer {
 </section>
 
 <!-- RESOURCES -->
+
 <section class="page" id="resources">
 
   <h1 class="page-title">Research Resources</h1>
@@ -421,6 +695,7 @@ footer {
 </section>
 
 <!-- COMMUNITY -->
+
 <section class="page" id="community">
 
   <h1 class="page-title">Research Community</h1>
@@ -437,6 +712,7 @@ footer {
 </section>
 
 <!-- VERIFICATION -->
+
 <section class="page" id="verify">
 
   <h1 class="page-title">Review and Verification</h1>
@@ -483,6 +759,7 @@ footer {
     <form id="reportForm">
 
       <label>Type of Concern</label>
+
       <select class="field" id="reportType">
         <option>Misinformation</option>
         <option>Privacy Violation</option>
@@ -492,9 +769,12 @@ footer {
       </select>
 
       <label>Describe the Concern</label>
+
       <textarea class="field" id="reportDetails" required></textarea>
 
-      <button class="btn primary">Submit Report</button>
+      <button class="btn primary" type="submit">
+        Submit Report
+      </button>
 
     </form>
 
@@ -514,7 +794,7 @@ footer {
 
 <script>
 
-// INITIAL DATA
+/* INITIAL DATA */
 
 const initialQuestions = [
  {
@@ -589,272 +869,369 @@ const initialDiscussions = [
  }
 ];
 
-// LOCAL DATA STORAGE
+/* LOCAL STORAGE */
 
-function loadData(key, fallback) {
- try {
-  const saved = localStorage.getItem("researchconnect_" + key);
-  return saved ? JSON.parse(saved) : fallback;
- } catch(error) {
-  return fallback;
- }
+function loadData(key,fallback) {
+  try {
+    const saved = localStorage.getItem("researchconnect_" + key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch(error) {
+    return fallback;
+  }
 }
 
-function saveData(key, value) {
- localStorage.setItem("researchconnect_" + key, JSON.stringify(value));
+function saveData(key,value) {
+  try {
+    localStorage.setItem(
+      "researchconnect_" + key,
+      JSON.stringify(value)
+    );
+  } catch(error) {
+    notify("Unable to save data in this browser.");
+  }
 }
 
-let questions = loadData("questions", initialQuestions);
+let questions = loadData("questions",initialQuestions);
 let resources = initialResources;
-let discussions = loadData("discussions", initialDiscussions);
+let discussions = loadData("discussions",initialDiscussions);
 
-// NAVIGATION
+/* NAVIGATION */
 
 function showPage(page) {
- document.querySelectorAll(".page").forEach(section => {
-  section.classList.remove("active");
- });
 
- document.querySelectorAll(".nav").forEach(button => {
-  button.classList.toggle("active", button.dataset.page === page);
- });
+  const selectedPage = document.getElementById(page);
 
- document.getElementById(page).classList.add("active");
+  if(!selectedPage) return;
 
- if(page === "home") renderHome();
- if(page === "community") renderCommunity();
- if(page === "resources") renderResources();
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
 
- window.scrollTo(0,0);
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  selectedPage.classList.add("active");
+
+  if(page === "home") renderHome();
+  if(page === "community") renderCommunity();
+  if(page === "resources") renderResources();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 document.querySelectorAll(".nav").forEach(button => {
- button.addEventListener("click", () => {
-  showPage(button.dataset.page);
- });
+  button.addEventListener("click",() => {
+    showPage(button.dataset.page);
+  });
 });
 
-// NOTIFICATIONS
+/* NOTIFICATIONS */
+
+let toastTimer;
 
 function notify(message) {
- const toast = document.getElementById("toast");
- toast.textContent = message;
- toast.style.display = "block";
 
- setTimeout(() => {
-  toast.style.display = "none";
- }, 2500);
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  },2500);
 }
 
-// HOME DASHBOARD
+/* HOME DASHBOARD */
 
 function renderHome() {
 
- document.getElementById("questionCount").textContent = questions.length;
- document.getElementById("resourceCount").textContent = resources.length;
- document.getElementById("discussionCount").textContent = discussions.length;
+  document.getElementById("questionCount").textContent =
+    questions.length;
 
- document.getElementById("recentQuestions").innerHTML =
- questions.slice(0,3).map(q => `
-  <div class="item">
-   <strong>${escapeHTML(q.title)}</strong>
-   <div class="meta">${escapeHTML(q.author)} · ${escapeHTML(q.category)}</div>
-   <span class="tag">${q.answers.length} responses</span>
-  </div>
- `).join("");
+  document.getElementById("resourceCount").textContent =
+    resources.length;
 
- document.getElementById("recentResources").innerHTML =
- resources.slice(0,3).map(r => `
-  <div class="item">
-   <strong>${escapeHTML(r.title)}</strong>
-   <div class="meta">${escapeHTML(r.type)}</div>
-  </div>
- `).join("");
+  document.getElementById("discussionCount").textContent =
+    discussions.length;
+
+  document.getElementById("recentQuestions").innerHTML =
+    questions.slice(0,3).map(q => `
+      <div class="item">
+        <strong>${escapeHTML(q.title)}</strong>
+        <div class="meta">
+          ${escapeHTML(q.author)} · ${escapeHTML(q.category)}
+        </div>
+        <span class="tag">${q.answers.length} responses</span>
+      </div>
+    `).join("");
+
+  document.getElementById("recentResources").innerHTML =
+    resources.slice(0,3).map(r => `
+      <div class="item">
+        <strong>${escapeHTML(r.title)}</strong>
+        <div class="meta">${escapeHTML(r.type)}</div>
+      </div>
+    `).join("");
 }
 
-// SUBMIT QUESTION
+/* SUBMIT QUESTION */
 
-document.getElementById("questionForm").addEventListener("submit", function(e) {
+document.getElementById("questionForm").addEventListener(
+  "submit",
+  function(e) {
 
- e.preventDefault();
+    e.preventDefault();
 
- const question = {
-  id:Date.now(),
-  title:document.getElementById("title").value.trim(),
-  category:document.getElementById("category").value,
-  author:document.getElementById("role").value,
-  details:document.getElementById("details").value.trim(),
-  answers:[]
- };
+    const question = {
+      id:Date.now(),
+      title:document.getElementById("title").value.trim(),
+      category:document.getElementById("category").value,
+      author:document.getElementById("role").value,
+      details:document.getElementById("details").value.trim(),
+      answers:[]
+    };
 
- questions.unshift(question);
+    questions.unshift(question);
 
- saveData("questions", questions);
+    saveData("questions",questions);
 
- this.reset();
+    this.reset();
 
- renderHome();
+    renderHome();
 
- notify("Research question submitted successfully!");
+    notify("Research question submitted successfully!");
 
- showPage("community");
+    showPage("community");
+  }
+);
 
-});
-
-// COMMUNITY
+/* COMMUNITY */
 
 function renderCommunity() {
 
- const search = document.getElementById("communitySearch").value.toLowerCase();
+  const search = document.getElementById(
+    "communitySearch"
+  ).value.toLowerCase();
 
- const questionHTML = questions
- .filter(q => (q.title + q.details + q.category).toLowerCase().includes(search))
- .map(q => `
-  <div class="card">
-   <span class="tag">${escapeHTML(q.category)}</span>
-   <h3>${escapeHTML(q.title)}</h3>
-   <div class="meta">Posted by ${escapeHTML(q.author)}</div>
-   <p>${escapeHTML(q.details)}</p>
-   <strong>${q.answers.length} response(s)</strong>
+  const questionHTML = questions
+    .filter(q =>
+      (q.title + q.details + q.category)
+      .toLowerCase()
+      .includes(search)
+    )
+    .map(q => `
+      <div class="card">
 
-   ${q.answers.map(answer => `
-    <div class="reply">${escapeHTML(answer)}</div>
-   `).join("")}
+        <span class="tag">${escapeHTML(q.category)}</span>
 
-   <form class="reply-form" data-id="${q.id}">
-    <input class="field" name="answer" required
-    placeholder="Write a helpful response...">
-    <button class="btn primary">Reply</button>
-   </form>
-  </div>
- `).join("");
+        <h3>${escapeHTML(q.title)}</h3>
 
- const discussionHTML = discussions
- .filter(d => (d.title + d.details).toLowerCase().includes(search))
- .map(d => `
-  <div class="card">
-   <span class="tag">Community Discussion</span>
-   <h3>${escapeHTML(d.title)}</h3>
-   <p>${escapeHTML(d.details)}</p>
+        <div class="meta">
+          Posted by ${escapeHTML(q.author)}
+        </div>
 
-   ${d.answers.map(a => `
-    <div class="reply">${escapeHTML(a)}</div>
-   `).join("")}
+        <p>${escapeHTML(q.details)}</p>
 
-   <form class="discussion-reply" data-id="${d.id}">
-    <input class="field" name="answer" required
-    placeholder="Share your contribution...">
-    <button class="btn primary">Reply</button>
-   </form>
-  </div>
- `).join("");
+        <strong>${q.answers.length} response(s)</strong>
 
- document.getElementById("communityList").innerHTML =
- questionHTML + discussionHTML || "<p>No discussions found.</p>";
+        ${q.answers.map(answer => `
+          <div class="reply">${escapeHTML(answer)}</div>
+        `).join("")}
+
+        <form class="reply-form" data-id="${q.id}">
+
+          <input class="field" name="answer" required
+          placeholder="Write a helpful response...">
+
+          <button class="btn primary" type="submit">
+            Reply
+          </button>
+
+        </form>
+
+      </div>
+    `).join("");
+
+  const discussionHTML = discussions
+    .filter(d =>
+      (d.title + d.details)
+      .toLowerCase()
+      .includes(search)
+    )
+    .map(d => `
+      <div class="card">
+
+        <span class="tag">Community Discussion</span>
+
+        <h3>${escapeHTML(d.title)}</h3>
+
+        <p>${escapeHTML(d.details)}</p>
+
+        ${d.answers.map(a => `
+          <div class="reply">${escapeHTML(a)}</div>
+        `).join("")}
+
+        <form class="discussion-reply" data-id="${d.id}">
+
+          <input class="field" name="answer" required
+          placeholder="Share your contribution...">
+
+          <button class="btn primary" type="submit">
+            Reply
+          </button>
+
+        </form>
+
+      </div>
+    `).join("");
+
+  document.getElementById("communityList").innerHTML =
+    questionHTML + discussionHTML ||
+    "<p>No discussions found.</p>";
 }
 
-// COMMUNITY REPLIES
+/* COMMUNITY REPLIES */
 
-document.getElementById("communityList").addEventListener("submit", function(e) {
+document.getElementById("communityList").addEventListener(
+  "submit",
+  function(e) {
 
- e.preventDefault();
+    e.preventDefault();
 
- const form = e.target;
- const answer = form.answer.value.trim();
- const id = Number(form.dataset.id);
+    const form = e.target;
 
- if(form.classList.contains("reply-form")) {
+    if(
+      !form.classList.contains("reply-form") &&
+      !form.classList.contains("discussion-reply")
+    ) return;
 
-  const question = questions.find(q => q.id === id);
+    const answer = form.elements.answer.value.trim();
+    const id = Number(form.dataset.id);
 
-  if(question) {
-   question.answers.push(answer);
-   saveData("questions", questions);
+    if(!answer) return;
+
+    if(form.classList.contains("reply-form")) {
+
+      const question = questions.find(q => q.id === id);
+
+      if(question) {
+        question.answers.push(answer);
+        saveData("questions",questions);
+      }
+
+    } else {
+
+      const discussion = discussions.find(d => d.id === id);
+
+      if(discussion) {
+        discussion.answers.push(answer);
+        saveData("discussions",discussions);
+      }
+    }
+
+    renderCommunity();
+    renderHome();
+
+    notify("Your contribution has been added!");
   }
+);
 
- } else if(form.classList.contains("discussion-reply")) {
-
-  const discussion = discussions.find(d => d.id === id);
-
-  if(discussion) {
-   discussion.answers.push(answer);
-   saveData("discussions", discussions);
-  }
- }
-
- renderCommunity();
- renderHome();
-
- notify("Your contribution has been added!");
-
-});
-
-// RESEARCH RESOURCES
+/* RESEARCH RESOURCES */
 
 function renderResources() {
 
- const search = document.getElementById("resourceSearch").value.toLowerCase();
+  const search = document.getElementById(
+    "resourceSearch"
+  ).value.toLowerCase();
 
- const filtered = resources.filter(r =>
-  (r.title + r.type + r.description).toLowerCase().includes(search)
- );
+  const filtered = resources.filter(r =>
+    (r.title + r.type + r.description)
+    .toLowerCase()
+    .includes(search)
+  );
 
- document.getElementById("resourceList").innerHTML =
- filtered.map(r => `
-  <div class="card">
-   <span class="tag">${escapeHTML(r.type)}</span>
-   <h3>${escapeHTML(r.title)}</h3>
-   <p>${escapeHTML(r.description)}</p>
-   <a href="${escapeHTML(r.url)}" target="_blank"
-   rel="noopener noreferrer" class="btn primary">
-    Open Resource ↗
-   </a>
-  </div>
- `).join("") || "<p>No resources found.</p>";
+  document.getElementById("resourceList").innerHTML =
+    filtered.map(r => `
+      <div class="card">
+
+        <span class="tag">${escapeHTML(r.type)}</span>
+
+        <h3>${escapeHTML(r.title)}</h3>
+
+        <p>${escapeHTML(r.description)}</p>
+
+        <a href="${escapeHTML(r.url)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn primary">
+          Open Resource ↗
+        </a>
+
+      </div>
+    `).join("") || "<p>No resources found.</p>";
 }
 
-document.getElementById("resourceSearch").addEventListener("input",renderResources);
+document.getElementById("resourceSearch").addEventListener(
+  "input",
+  renderResources
+);
 
-// COMMUNITY SEARCH
+/* COMMUNITY SEARCH */
 
-document.getElementById("communitySearch").addEventListener("input",renderCommunity);
+document.getElementById("communitySearch").addEventListener(
+  "input",
+  renderCommunity
+);
 
-// REPORTING
+/* REPORTING */
 
-document.getElementById("reportForm").addEventListener("submit",function(e) {
+document.getElementById("reportForm").addEventListener(
+  "submit",
+  function(e) {
 
- e.preventDefault();
+    e.preventDefault();
 
- const report = {
-  type:document.getElementById("reportType").value,
-  details:document.getElementById("reportDetails").value,
-  date:new Date().toISOString()
- };
+    const report = {
+      type:document.getElementById("reportType").value,
+      details:document.getElementById("reportDetails").value.trim(),
+      date:new Date().toISOString()
+    };
 
- const reports = loadData("reports",[]);
- reports.push(report);
+    const reports = loadData("reports",[]);
 
- saveData("reports",reports);
+    reports.push(report);
 
- this.reset();
+    saveData("reports",reports);
 
- notify("Report recorded for demonstration.");
+    this.reset();
 
-});
+    notify("Report recorded for demonstration.");
+  }
+);
 
-// BASIC HTML ESCAPING
+/* HTML ESCAPING */
 
 function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+
+  return String(value).replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-// INITIALISE WEBSITE
+/* INITIALISE WEBSITE */
 
 renderHome();
 renderResources();
