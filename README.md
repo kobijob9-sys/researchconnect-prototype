@@ -29,6 +29,9 @@ html {
 
 body {
   margin:0;
+  padding:0;
+  width:100%;
+  min-height:100vh;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
@@ -47,23 +50,20 @@ button {
 
 header {
   width:100%;
-  min-height:76px;
+  min-height:75px;
+  padding:18px 5%;
   background:var(--navy);
   color:white;
-  padding:18px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
-  position:sticky;
-  top:0;
-  z-index:1000;
+  position:relative;
 }
 
 .logo {
   font-size:23px;
   font-weight:bold;
-  white-space:nowrap;
 }
 
 .logo span {
@@ -79,24 +79,26 @@ header {
   padding:25px;
   display:grid;
   grid-template-columns:230px minmax(0,1fr);
-  align-items:start;
   gap:25px;
+  align-items:start;
 }
 
 /* SIDEBAR */
 
 .sidebar {
   width:230px;
+  min-width:0;
   background:white;
   border:1px solid var(--border);
   border-radius:14px;
   padding:15px;
-  position:sticky;
-  top:96px;
+  position:relative;
+  top:auto;
+  height:auto;
+  max-height:none;
+  overflow:visible;
   align-self:start;
-  max-height:calc(100vh - 115px);
-  overflow-y:auto;
-  z-index:100;
+  z-index:1;
 }
 
 .nav {
@@ -110,7 +112,8 @@ header {
   border-radius:8px;
   color:var(--text);
   font-weight:bold;
-  transition:background .2s,color .2s;
+  white-space:normal;
+  transition:.2s;
 }
 
 .nav:hover,
@@ -122,36 +125,26 @@ header {
 /* MAIN CONTENT */
 
 main {
+  display:block;
   width:100%;
   min-width:0;
-  position:relative;
+  position:static;
 }
 
 .page {
   display:none;
   width:100%;
   min-width:0;
-  animation:fadeIn .2s ease;
 }
 
 .page.active {
   display:block;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity:0;
-    transform:translateY(5px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
 /* HERO */
 
 .hero {
+  width:100%;
   background:linear-gradient(120deg,var(--navy),var(--blue));
   color:white;
   padding:35px;
@@ -180,7 +173,7 @@ main {
   font-weight:bold;
   margin:5px 3px 5px 0;
   text-decoration:none;
-  transition:opacity .2s;
+  transition:.2s;
 }
 
 .btn:hover {
@@ -202,7 +195,7 @@ main {
   color:#991b1b;
 }
 
-/* STATISTICS */
+/* DASHBOARD STATISTICS */
 
 .stats {
   display:grid;
@@ -231,7 +224,7 @@ main {
   color:var(--muted);
 }
 
-/* DASHBOARD GRID */
+/* DASHBOARD CONTENT */
 
 .grid {
   display:grid;
@@ -280,7 +273,7 @@ label {
   font-size:13px;
 }
 
-/* QUESTIONS AND RESOURCES */
+/* CONTENT ITEMS */
 
 .item {
   padding:14px 0;
@@ -311,6 +304,8 @@ label {
   margin-top:6px;
 }
 
+/* RESOURCE CARDS */
+
 .card {
   margin-bottom:13px;
 }
@@ -326,7 +321,7 @@ label {
   gap:13px;
 }
 
-/* COMMUNITY REPLIES */
+/* COMMUNITY */
 
 .reply {
   background:#f0f5f9;
@@ -366,6 +361,7 @@ label {
 /* FOOTER */
 
 footer {
+  width:100%;
   text-align:center;
   color:var(--muted);
   padding:30px;
@@ -373,7 +369,7 @@ footer {
   line-height:1.8;
 }
 
-/* NOTIFICATION */
+/* NOTIFICATIONS */
 
 #toast {
   position:fixed;
@@ -391,11 +387,12 @@ footer {
 
 /* TABLET */
 
-@media(max-width:900px) {
+@media(max-width:950px) {
+
   .layout {
     grid-template-columns:200px minmax(0,1fr);
-    padding:18px;
     gap:15px;
+    padding:18px;
   }
 
   .sidebar {
@@ -407,13 +404,13 @@ footer {
   }
 }
 
-/* MOBILE */
+/* MOBILE AND SMALL SCREENS */
 
 @media(max-width:700px) {
 
   header {
     padding:15px;
-    min-height:70px;
+    min-height:65px;
     flex-wrap:wrap;
   }
 
@@ -426,25 +423,24 @@ footer {
   }
 
   .sidebar {
-    position:sticky;
-    top:70px;
-    width:100%;
-    max-width:100%;
-    max-height:none;
-    padding:8px;
     display:flex;
     flex-direction:row;
     flex-wrap:nowrap;
     align-items:center;
-    gap:5px;
+    width:100%;
+    max-width:100%;
+    padding:8px;
+    position:relative;
+    top:auto;
+    height:auto;
+    max-height:none;
     overflow-x:auto;
     overflow-y:hidden;
-    white-space:nowrap;
-    z-index:900;
+    gap:5px;
   }
 
   .nav {
-    display:inline-block;
+    display:block;
     flex:0 0 auto;
     width:auto;
     margin:0;
@@ -887,7 +883,7 @@ function saveData(key,value) {
       JSON.stringify(value)
     );
   } catch(error) {
-    notify("Unable to save data in this browser.");
+    console.error("Storage error:",error);
   }
 }
 
@@ -920,10 +916,7 @@ function showPage(page) {
   if(page === "community") renderCommunity();
   if(page === "resources") renderResources();
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  window.scrollTo(0,0);
 }
 
 document.querySelectorAll(".nav").forEach(button => {
@@ -1007,7 +1000,6 @@ document.getElementById("questionForm").addEventListener(
     this.reset();
 
     renderHome();
-
     notify("Research question submitted successfully!");
 
     showPage("community");
