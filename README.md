@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,12 +11,11 @@
   --navy:#102a43;
   --blue:#1769aa;
   --teal:#0f9d9a;
-  --gold:#f2b544;
-  --bg:#f4f7fb;
-  --white:#fff;
+  --bg:#f3f6fa;
+  --white:#ffffff;
   --text:#243b53;
   --muted:#627d98;
-  --border:#e3eaf2;
+  --border:#e1e8f0;
 }
 
 * {
@@ -29,13 +28,10 @@ html {
 
 body {
   margin:0;
-  padding:0;
-  width:100%;
   min-height:100vh;
-  font-family:Arial,sans-serif;
+  font-family:Arial, sans-serif;
   background:var(--bg);
   color:var(--text);
-  overflow-x:hidden;
 }
 
 button,input,textarea,select {
@@ -48,21 +44,24 @@ button {
 
 /* HEADER */
 
-header {
+.header {
   width:100%;
-  min-height:75px;
-  padding:18px 5%;
   background:var(--navy);
   color:white;
+}
+
+.header-inner {
+  max-width:1250px;
+  margin:auto;
+  padding:22px 25px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:15px;
-  position:relative;
 }
 
 .logo {
-  font-size:23px;
+  font-size:25px;
   font-weight:bold;
 }
 
@@ -70,97 +69,97 @@ header {
   color:#42c4bd;
 }
 
-/* MAIN LAYOUT */
-
-.layout {
-  width:100%;
-  max-width:1400px;
-  margin:0 auto;
-  padding:25px;
-  display:grid;
-  grid-template-columns:230px minmax(0,1fr);
-  gap:25px;
-  align-items:start;
+.header-description {
+  font-size:13px;
+  color:#dceaf5;
 }
 
-/* SIDEBAR */
+/* HORIZONTAL NAVIGATION */
 
-.sidebar {
-  width:230px;
-  min-width:0;
+.navigation {
+  width:100%;
   background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-  position:relative;
-  top:auto;
-  height:auto;
-  max-height:none;
-  overflow:visible;
-  align-self:start;
-  z-index:1;
+  border-bottom:1px solid var(--border);
+}
+
+.navigation-inner {
+  max-width:1250px;
+  margin:auto;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
 }
 
 .nav {
-  display:block;
-  width:100%;
   border:0;
-  background:white;
-  padding:14px 12px;
-  margin:4px 0;
-  text-align:left;
-  border-radius:8px;
+  background:transparent;
   color:var(--text);
+  padding:17px 16px;
   font-weight:bold;
-  white-space:normal;
-  transition:.2s;
+  font-size:14px;
+  border-bottom:3px solid transparent;
 }
 
-.nav:hover,
-.nav.active {
-  background:#eaf4fb;
+.nav:hover {
   color:var(--blue);
+  background:#f5f9fd;
 }
 
-/* MAIN CONTENT */
+.nav.active {
+  color:var(--blue);
+  border-bottom-color:var(--teal);
+}
 
-main {
-  display:block;
+/* PAGE CONTAINER */
+
+.container {
   width:100%;
-  min-width:0;
-  position:static;
+  max-width:1250px;
+  margin:30px auto;
+  padding:0 25px;
 }
 
 .page {
   display:none;
   width:100%;
-  min-width:0;
 }
 
 .page.active {
   display:block;
 }
 
-/* HERO */
+/* INTRODUCTION */
 
 .hero {
-  width:100%;
-  background:linear-gradient(120deg,var(--navy),var(--blue));
+  background:linear-gradient(120deg,#102a43,#1769aa);
+  border-radius:15px;
   color:white;
-  padding:35px;
-  border-radius:17px;
-  margin-bottom:20px;
+  padding:45px;
+  margin-bottom:25px;
+}
+
+.hero-label {
+  color:#83e2dc;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1.5px;
 }
 
 .hero h1 {
-  font-size:32px;
-  margin:10px 0;
+  font-size:34px;
+  margin:14px 0;
 }
 
 .hero p {
-  max-width:650px;
-  line-height:1.7;
-  color:#dceaf5;
+  max-width:700px;
+  line-height:1.8;
+  color:#e0edf7;
+}
+
+.hero-actions {
+  margin-top:22px;
 }
 
 /* BUTTONS */
@@ -168,16 +167,11 @@ main {
 .btn {
   display:inline-block;
   border:0;
-  padding:11px 17px;
-  border-radius:8px;
+  padding:12px 18px;
+  border-radius:7px;
   font-weight:bold;
-  margin:5px 3px 5px 0;
+  margin:4px 5px 4px 0;
   text-decoration:none;
-  transition:.2s;
-}
-
-.btn:hover {
-  opacity:.85;
 }
 
 .primary {
@@ -190,62 +184,74 @@ main {
   color:var(--navy);
 }
 
-.danger {
-  background:#fee2e2;
-  color:#991b1b;
+.btn:hover {
+  opacity:.85;
 }
 
-/* DASHBOARD STATISTICS */
+/* STATISTICS */
 
 .stats {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin-bottom:20px;
+  gap:18px;
+  margin-bottom:25px;
 }
 
-.stat,
-.panel,
-.card {
+.stat {
   background:white;
   border:1px solid var(--border);
-  border-radius:13px;
-  padding:18px;
-  min-width:0;
+  border-radius:12px;
+  padding:22px;
 }
 
 .stat strong {
   display:block;
-  font-size:25px;
+  font-size:30px;
   color:var(--navy);
+  margin-bottom:7px;
 }
 
-.stat small {
+.stat span {
   color:var(--muted);
+  font-size:13px;
 }
 
-/* DASHBOARD CONTENT */
+/* DASHBOARD PANELS */
 
-.grid {
+.dashboard-grid {
   display:grid;
-  grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);
-  gap:15px;
-  align-items:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
 }
 
-h2,h3 {
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  min-width:0;
+}
+
+h2 {
+  color:var(--navy);
+  font-size:21px;
+  margin-top:0;
+}
+
+h3 {
   color:var(--navy);
 }
 
 .page-title {
-  font-size:28px;
-  margin-top:5px;
+  font-size:29px;
+  margin:0 0 10px;
+  color:var(--navy);
 }
 
 .subtitle {
   color:var(--muted);
-  margin-bottom:20px;
-  line-height:1.6;
+  line-height:1.7;
+  margin-bottom:25px;
 }
 
 /* FORMS */
@@ -253,24 +259,24 @@ h2,h3 {
 .field {
   display:block;
   width:100%;
-  max-width:100%;
-  padding:12px;
+  padding:13px;
   border:1px solid #d6e0ea;
-  border-radius:8px;
-  margin:6px 0 14px;
+  border-radius:7px;
+  margin:7px 0 17px;
   background:white;
   color:var(--text);
 }
 
 textarea.field {
-  min-height:110px;
+  min-height:120px;
   resize:vertical;
 }
 
 label {
   display:block;
-  font-weight:bold;
   font-size:13px;
+  font-weight:bold;
+  color:var(--text);
 }
 
 /* CONTENT ITEMS */
@@ -281,7 +287,7 @@ label {
 }
 
 .item:last-child {
-  border:0;
+  border-bottom:0;
 }
 
 .item strong {
@@ -291,58 +297,70 @@ label {
 .meta {
   font-size:12px;
   color:var(--muted);
-  margin:5px 0;
+  margin-top:6px;
 }
 
 .tag {
   display:inline-block;
   background:#eaf4fb;
   color:var(--blue);
-  padding:4px 9px;
+  padding:5px 10px;
   border-radius:20px;
   font-size:11px;
-  margin-top:6px;
+  margin-bottom:7px;
 }
 
 /* RESOURCE CARDS */
 
-.card {
-  margin-bottom:13px;
-}
-
-.card p {
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
-
 .resource-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
+  gap:18px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  min-width:0;
+}
+
+.card p {
+  line-height:1.7;
+}
+
+.card h3 {
+  margin:8px 0;
+}
+
+.card a {
+  margin-top:10px;
 }
 
 /* COMMUNITY */
 
 .reply {
   background:#f0f5f9;
-  padding:10px;
-  border-radius:8px;
-  margin:8px 0;
+  padding:12px;
+  border-radius:7px;
+  margin:10px 0;
   font-size:13px;
+  line-height:1.6;
   overflow-wrap:anywhere;
 }
 
 .reply-form {
   display:flex;
+  gap:8px;
   align-items:center;
-  gap:7px;
-  margin-top:12px;
+  margin-top:15px;
 }
 
 .reply-form input {
   flex:1;
   min-width:0;
-  margin-bottom:0;
+  margin:0;
 }
 
 .reply-form button {
@@ -350,21 +368,35 @@ label {
 }
 
 .notice {
+  padding:16px;
   background:#eaf7f5;
-  padding:15px;
-  border-radius:10px;
   color:#176b68;
-  margin-top:15px;
+  border-radius:8px;
   line-height:1.6;
+  margin-top:15px;
+}
+
+/* VERIFICATION */
+
+.check-item {
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+  line-height:1.7;
+}
+
+.check-item:last-child {
+  border-bottom:0;
 }
 
 /* FOOTER */
 
 footer {
   width:100%;
+  margin-top:45px;
+  background:var(--navy);
+  color:#dceaf5;
   text-align:center;
-  color:var(--muted);
-  padding:30px;
+  padding:28px 15px;
   font-size:12px;
   line-height:1.8;
 }
@@ -372,139 +404,112 @@ footer {
 /* NOTIFICATIONS */
 
 #toast {
+  display:none;
   position:fixed;
   bottom:20px;
   right:20px;
   max-width:calc(100% - 40px);
   background:var(--navy);
   color:white;
-  padding:14px 20px;
-  border-radius:9px;
-  display:none;
-  z-index:2000;
+  padding:15px 20px;
+  border-radius:8px;
+  z-index:1000;
   box-shadow:0 5px 20px rgba(0,0,0,.15);
 }
 
 /* TABLET */
 
-@media(max-width:950px) {
-
-  .layout {
-    grid-template-columns:200px minmax(0,1fr);
-    gap:15px;
-    padding:18px;
+@media(max-width:800px) {
+  .container {
+    padding:0 18px;
   }
 
-  .sidebar {
-    width:200px;
+  .navigation-inner {
+    padding:0 12px;
   }
 
-  .grid {
+  .nav {
+    padding:14px 11px;
+    font-size:12px;
+  }
+
+  .hero {
+    padding:32px;
+  }
+
+  .dashboard-grid {
     grid-template-columns:1fr;
   }
 }
 
-/* MOBILE AND SMALL SCREENS */
+/* MOBILE */
 
-@media(max-width:700px) {
+@media(max-width:550px) {
 
-  header {
-    padding:15px;
-    min-height:65px;
-    flex-wrap:wrap;
-  }
-
-  .layout {
-    display:flex;
+  .header-inner {
     flex-direction:column;
-    width:100%;
-    padding:12px;
-    gap:15px;
+    align-items:flex-start;
+    padding:18px;
   }
 
-  .sidebar {
+  .logo {
+    font-size:22px;
+  }
+
+  .navigation-inner {
     display:flex;
-    flex-direction:row;
     flex-wrap:nowrap;
-    align-items:center;
-    width:100%;
-    max-width:100%;
-    padding:8px;
-    position:relative;
-    top:auto;
-    height:auto;
-    max-height:none;
     overflow-x:auto;
     overflow-y:hidden;
-    gap:5px;
+    padding:0 8px;
   }
 
   .nav {
-    display:block;
     flex:0 0 auto;
-    width:auto;
-    margin:0;
-    padding:12px;
     white-space:nowrap;
+    padding:15px 12px;
   }
 
-  main {
-    width:100%;
-    min-width:0;
+  .container {
+    margin:20px auto;
+    padding:0 12px;
   }
 
-  .grid {
+  .hero {
+    padding:25px 20px;
+  }
+
+  .hero h1 {
+    font-size:26px;
+  }
+
+  .hero p {
+    font-size:14px;
+  }
+
+  .stats {
     grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .stat {
+    padding:17px;
+  }
+
+  .stat strong {
+    font-size:25px;
   }
 
   .resource-grid {
     grid-template-columns:1fr;
   }
-}
 
-/* SMALL MOBILE */
-
-@media(max-width:450px) {
-
-  .logo {
-    font-size:19px;
-  }
-
-  header div:last-child {
-    font-size:12px;
-  }
-
-  .hero {
-    padding:22px;
-  }
-
-  .hero h1 {
+  .page-title {
     font-size:25px;
   }
 
-  .stats {
-    gap:7px;
-  }
-
-  .stat {
-    padding:11px;
-  }
-
-  .stat strong {
-    font-size:20px;
-  }
-
-  .stat small {
-    font-size:10px;
-  }
-
-  .page-title {
-    font-size:24px;
-  }
-
-  .panel,
-  .card {
-    padding:14px;
+  .panel,.card {
+    padding:17px;
   }
 
   .reply-form {
@@ -512,7 +517,6 @@ footer {
   }
 
   .reply-form input {
-    width:100%;
     flex-basis:100%;
   }
 }
@@ -521,36 +525,48 @@ footer {
 
 <body>
 
-<header>
-  <div class="logo">Research<span>Connect</span></div>
-  <div>University Research Community</div>
+<!-- HEADER -->
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">Research<span>Connect</span></div>
+    <div class="header-description">
+      University Research Community
+    </div>
+  </div>
 </header>
 
-<div class="layout">
+<!-- NAVIGATION -->
 
-<aside class="sidebar">
+<nav class="navigation">
+  <div class="navigation-inner">
 
-  <button class="nav active" data-page="home">⌂ Home</button>
+    <button class="nav active" data-page="home">⌂ Home</button>
 
-  <button class="nav" data-page="ask">＋ Ask a Question</button>
+    <button class="nav" data-page="ask">＋ Ask a Question</button>
 
-  <button class="nav" data-page="resources">▤ Research Resources</button>
+    <button class="nav" data-page="resources">▤ Research Resources</button>
 
-  <button class="nav" data-page="community">◎ Community</button>
+    <button class="nav" data-page="community">◎ Community</button>
 
-  <button class="nav" data-page="verify">✓ Verification</button>
+    <button class="nav" data-page="verify">✓ Verification</button>
 
-</aside>
+  </div>
+</nav>
 
-<main>
+<!-- MAIN CONTENT -->
 
-<!-- HOME DASHBOARD -->
+<div class="container">
+
+<!-- HOME -->
 
 <section class="page active" id="home">
 
   <div class="hero">
 
-    <div>LEARN TOGETHER · RESEARCH BETTER</div>
+    <div class="hero-label">
+      LEARN TOGETHER · RESEARCH BETTER
+    </div>
 
     <h1>Welcome to ResearchConnect</h1>
 
@@ -560,13 +576,17 @@ footer {
       knowledge sharing and research support.
     </p>
 
-    <button class="btn primary" onclick="showPage('ask')">
-      Ask the Community
-    </button>
+    <div class="hero-actions">
 
-    <button class="btn secondary" onclick="showPage('resources')">
-      Explore Resources
-    </button>
+      <button class="btn primary" onclick="showPage('ask')">
+        Ask the Community
+      </button>
+
+      <button class="btn secondary" onclick="showPage('resources')">
+        Explore Resources
+      </button>
+
+    </div>
 
   </div>
 
@@ -574,24 +594,25 @@ footer {
 
     <div class="stat">
       <strong id="questionCount">3</strong>
-      <small>Research Questions</small>
+      <span>Research Questions</span>
     </div>
 
     <div class="stat">
       <strong id="resourceCount">4</strong>
-      <small>Academic Resources</small>
+      <span>Academic Resources</span>
     </div>
 
     <div class="stat">
       <strong id="discussionCount">2</strong>
-      <small>Discussions</small>
+      <span>Community Discussions</span>
     </div>
 
   </div>
 
-  <div class="grid">
+  <div class="dashboard-grid">
 
     <div class="panel">
+
       <h2>Recent Research Questions</h2>
 
       <div id="recentQuestions"></div>
@@ -599,9 +620,11 @@ footer {
       <button class="btn primary" onclick="showPage('community')">
         View Community
       </button>
+
     </div>
 
     <div class="panel">
+
       <h2>Recommended Resources</h2>
 
       <div id="recentResources"></div>
@@ -609,6 +632,7 @@ footer {
       <button class="btn primary" onclick="showPage('resources')">
         Browse Resources
       </button>
+
     </div>
 
   </div>
@@ -623,6 +647,7 @@ footer {
 
   <p class="subtitle">
     Get assistance from students, researchers and librarians.
+    Explain your academic challenge and receive contributions from the community.
   </p>
 
   <div class="panel">
@@ -721,34 +746,34 @@ footer {
 
     <h2>Academic Source Verification Checklist</h2>
 
-    <div class="item">
+    <div class="check-item">
       <strong>1. Authority</strong>
       <p>Who is the author? Are their qualifications and institutional affiliations known?</p>
     </div>
 
-    <div class="item">
+    <div class="check-item">
       <strong>2. Accuracy</strong>
       <p>Does the source contain evidence, references and reliable information?</p>
     </div>
 
-    <div class="item">
+    <div class="check-item">
       <strong>3. Currency</strong>
       <p>Is the information recent enough for your research topic?</p>
     </div>
 
-    <div class="item">
+    <div class="check-item">
       <strong>4. Relevance</strong>
       <p>Does the information directly address your research question?</p>
     </div>
 
-    <div class="item">
+    <div class="check-item">
       <strong>5. Purpose</strong>
       <p>Was the information created to inform, persuade, advertise or influence?</p>
     </div>
 
   </div>
 
-  <div class="panel" style="margin-top:15px">
+  <div class="panel" style="margin-top:20px">
 
     <h2>Report Unreliable Information</h2>
 
@@ -778,7 +803,6 @@ footer {
 
 </section>
 
-</main>
 </div>
 
 <footer>
@@ -865,7 +889,7 @@ const initialDiscussions = [
  }
 ];
 
-/* LOCAL STORAGE */
+/* STORAGE */
 
 function loadData(key,fallback) {
   try {
@@ -943,7 +967,19 @@ function notify(message) {
   },2500);
 }
 
-/* HOME DASHBOARD */
+/* HTML ESCAPING */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* DASHBOARD */
 
 function renderHome() {
 
@@ -965,7 +1001,7 @@ function renderHome() {
         </div>
         <span class="tag">${q.answers.length} responses</span>
       </div>
-    `).join("");
+    `).join("") || "<p>No questions yet.</p>";
 
   document.getElementById("recentResources").innerHTML =
     resources.slice(0,3).map(r => `
@@ -976,7 +1012,7 @@ function renderHome() {
     `).join("");
 }
 
-/* SUBMIT QUESTION */
+/* ASK QUESTION */
 
 document.getElementById("questionForm").addEventListener(
   "submit",
@@ -1137,7 +1173,7 @@ document.getElementById("communityList").addEventListener(
   }
 );
 
-/* RESEARCH RESOURCES */
+/* RESOURCES */
 
 function renderResources() {
 
@@ -1210,20 +1246,7 @@ document.getElementById("reportForm").addEventListener(
   }
 );
 
-/* HTML ESCAPING */
-
-function escapeHTML(value) {
-
-  return String(value).replace(/[&<>"']/g,char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-/* INITIALISE WEBSITE */
+/* INITIALISE */
 
 renderHome();
 renderResources();
